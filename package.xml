@@ -26,7 +26,6 @@
 
   <!-- common ROS1/ROS2 dependencies -->
   <depend>event_camera_msgs</depend>
-  <depend>ros_environment</depend>
   
   <export>
     <nodelet plugin="${prefix}/nodelet_plugins.xml"/>
