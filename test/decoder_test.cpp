@@ -472,6 +472,23 @@ TEST(event_camera_codecs, libcaer_cmp_decode_until_last)
   proc.verifyNumFinishedCalled(2ULL);
 }
 
+TEST(event_camera_codecs, libcaer_cmp_decode_until_resume)
+{
+  // decoding in slices of 1ms must give the same events as decoding entire messages
+  CheckSumProcessor proc;
+  event_camera_codecs::DecoderFactory<EventPacket, CheckSumProcessor> decoderFactory;
+  EventBagReader ebr("test_data_libcaer_cmp");
+  while (const auto msgPtr = ebr.next()) {
+    proc.setGeometry(msgPtr->width, msgPtr->height);
+    auto decoder = decoderFactory.getInstance(*msgPtr);
+    ASSERT_TRUE(decoder != nullptr);
+    uint64_t nextTime{msgPtr->time_base};
+    while (decoder->decodeUntil(*msgPtr, &proc, nextTime + 1000000ULL, &nextTime)) {
+    }
+  }
+  proc.verifyCheckSumCD(14023744309793358664ULL, 269115819ULL, 200213171ULL, 491741ULL);
+}
+
 int main(int argc, char ** argv)
 {
   testing::InitGoogleTest(&argc, argv);
