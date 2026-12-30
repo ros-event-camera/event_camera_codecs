@@ -133,7 +133,7 @@ public:
 
   bool findFirstSensorTime(const uint8_t * buf, size_t size, uint64_t * firstTS) override
   {
-    if (size >= sizeof(EventPacket)) {
+    if (size >= sizeof(PolarityEvent)) {
       const PolarityEvent & peStart = *reinterpret_cast<const PolarityEvent *>(buf);
       const auto tsLowStart = getTS(peStart);
       *firstTS = combineTS(timeBase_, tsLowStart);

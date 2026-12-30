@@ -70,8 +70,6 @@ public:
   {
     const size_t numRead = bufSize / sizeof(Event);
     const Event * buffer = reinterpret_cast<const Event *>(buf);
-    timeLow_ = 0;
-    timeHigh_ = 0;
     for (size_t i = 0; i < numRead; i++) {
       switch (buffer[i].code) {
         case Code::ADDR_Y: {
@@ -125,6 +123,9 @@ public:
     if (numConsumed != nullptr) {
       *numConsumed = bufSize;  // have consumed the entire buffer
     }
+    // reset only at the end of the message because decodeUntil() may resume in the middle
+    timeLow_ = 0;
+    timeHigh_ = 0;
     processor->finished();
   }
 
