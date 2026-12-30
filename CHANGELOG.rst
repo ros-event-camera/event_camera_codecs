@@ -2,6 +2,14 @@
 Changelog for package event_camera_codecs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* update workflow to use latest script
+* libcaer_cmp decoder: keep time stamp when decodeUntil() resumes
+* various fixes to work under rolling and humble
+* libcaer decoder: check event size in findFirstSensorTime
+* Contributors: Bernd Pfrommer, Emil Jonas Goldbach
+
 3.0.0 (2025-12-06)
 ------------------
 * updated license string in package.xml
