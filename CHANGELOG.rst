@@ -2,8 +2,8 @@
 Changelog for package event_camera_codecs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+3.0.1 (2026-12-30)
+------------------
 * update workflow to use latest script
 * libcaer_cmp decoder: keep time stamp when decodeUntil() resumes
 * various fixes to work under rolling and humble
