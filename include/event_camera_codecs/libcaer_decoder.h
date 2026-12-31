@@ -58,7 +58,7 @@ public:
       }
       void finished() { proc->finished(); }
       void setTime(uint64_t) {}  // do nothing
-      void setSize(size_t) {}    // do nothing
+      void setSize(size_t n) { bytesProcessed = n; }
       EventProcT * proc{nullptr};
       size_t bytesProcessed{0};
     } decoder(processor);

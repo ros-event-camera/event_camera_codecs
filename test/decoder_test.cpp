@@ -187,7 +187,7 @@ void test_decode(CheckSumProcessor * proc, const std::string & bag)
     proc->setGeometry(msgPtr->width, msgPtr->height);
     auto decoder = decoderFactory.getInstance(*msgPtr);
     ASSERT_TRUE(decoder != nullptr);
-    decoder->decode(*msgPtr, proc);
+    EXPECT_FALSE(decoder->decode(*msgPtr, proc));  // reached end of message
     proc->incNumDecodedCompletely(1);
     proc->incNumMessages();
   }
